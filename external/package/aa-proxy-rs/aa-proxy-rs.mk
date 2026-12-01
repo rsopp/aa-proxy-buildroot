@@ -1,5 +1,5 @@
-AA_PROXY_RS_VERSION = main
-AA_PROXY_RS_SITE = https://github.com/aa-proxy/aa-proxy-rs.git
+AA_PROXY_RS_VERSION = wasm-drop-support
+AA_PROXY_RS_SITE = https://github.com/rsopp/aa-proxy-rs.git
 AA_PROXY_RS_SITE_METHOD = git
 
 # openssl backend is now compiled in alongside rustls (runtime choice via
