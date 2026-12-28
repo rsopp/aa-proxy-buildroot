@@ -29,6 +29,15 @@ boot_delay=0
 # Enable HDMI with the Linux DRM/KMS driver.
 max_framebuffers=2
 dtoverlay=vc4-kms-v3d
+# The overlay reserves 256 MB of CMA by default, half of the RAM on the 512 MB
+# boards (Zero W, Zero 2 W, 3A+): use 128 MB there. [pi3+] is also the 3B+.
+[pi0]
+dtparam=cma-128
+[pi3+]
+dtparam=cma-128
+[all]
+# end of the vc4-kms-v3d parameters
+dtoverlay=
 avoid_warnings=2
 disable_fw_kms_setup=1
 # disable composite video output
@@ -50,8 +59,12 @@ initial_turbo=20
 # Disable automatic firmware-based boosting (manual control only)
 arm_boost=0
 
-# Use full firmware rather than the cut-down 16 MB variant.
-gpu_mem_256=64
+# How much memory in MB to assign to the GPU on Pi models having 256, 512 or 1024 MB total memory
+# start_cd.elf (cut-down version without codecs and 3D) is used in the case we specify 16MB
+[pi0]
+gpu_mem_256=16
+gpu_mem_512=16
+[all]
 gpu_mem_512=64
 gpu_mem_1024=64
 
