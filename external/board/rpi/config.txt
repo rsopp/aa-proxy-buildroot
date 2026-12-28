@@ -26,19 +26,14 @@ boot_delay=0
 # To use an external initramfs file
 #initramfs rootfs.cpio.gz
 
-# Enable HDMI with the Linux DRM/KMS driver.
-max_framebuffers=2
-dtoverlay=vc4-kms-v3d
-# The overlay reserves 256 MB of CMA by default, half of the RAM on the 512 MB
-# boards (Zero W, Zero 2 W, 3A+): use 128 MB there. [pi3+] is also the 3B+.
-[pi0]
-dtparam=cma-128
-[pi3+]
-dtparam=cma-128
-[all]
-# end of the vc4-kms-v3d parameters
-dtoverlay=
-avoid_warnings=2
+# disable HDMI (saves power)
+max_framebuffers=0
+# don't try to read HDMI eeprom
+hdmi_blanking=2
+hdmi_ignore_edid=0xa5000080
+hdmi_ignore_cec_init=1
+hdmi_ignore_cec=1
+hdmi_ignore_hotplug=1
 disable_fw_kms_setup=1
 # disable composite video output
 enable_tvout=0
@@ -81,3 +76,18 @@ arm_64bit=0
 # override inherited settings back to restore 64-bit kernel on Pi Zero 2 W
 [pi02]
 arm_64bit=1
+
+# HDMI output (off by default): enable "hdmi_output_enabled" in aa-proxy (web
+# interface or companion app) and reboot, aa-proxy adds the lines it needs below.
+# To enable it by hand instead, uncomment:
+#[all]
+#dtoverlay=vc4-kms-v3d
+# less CMA for the boards with 512 MB of RAM (Zero W, Zero 2 W, 3A+)
+#[pi0]
+#dtparam=cma-128
+#[pi3+]
+#dtparam=cma-128
+#[all]
+#dtoverlay=
+#max_framebuffers=2
+#avoid_warnings=2
