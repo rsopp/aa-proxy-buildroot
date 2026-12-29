@@ -76,3 +76,19 @@ arm_64bit=0
 # override inherited settings back to restore 64-bit kernel on Pi Zero 2 W
 [pi02]
 arm_64bit=1
+
+# HDMI/DSI output (off by default): add a physical output on the Display Injection
+# page of the aa-proxy web interface and reboot, aa-proxy adds the lines it needs
+# below.
+# To enable it by hand instead, uncomment:
+#[all]
+#dtoverlay=vc4-kms-v3d
+# less CMA for the boards with 512 MB of RAM (Zero W, Zero 2 W, 3A+)
+#[pi0]
+#dtparam=cma-128
+#[pi3+]
+#dtparam=cma-128
+#[all]
+#dtoverlay=
+#max_framebuffers=2
+#avoid_warnings=2

@@ -67,5 +67,5 @@ FILES=(
 mkdir -p "$OUTDIR"
 for f in "${FILES[@]}"; do
     echo "Downloading $f..."
-    wget -O "$OUTDIR/$f" "$BASE_URL/$f"
+    wget --waitretry=10 --retry-on-http-error=429,500,502,503,504 -O "$OUTDIR/$f" "$BASE_URL/$f"
 done

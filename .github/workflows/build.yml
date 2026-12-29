@@ -47,6 +47,8 @@ jobs:
     needs: prepare
     runs-on: ubuntu-latest
     strategy:
+      # a failure of one board must not cancel the others
+      fail-fast: false
       matrix:
         board: ${{ fromJson(needs.prepare.outputs.boards) }}
 
