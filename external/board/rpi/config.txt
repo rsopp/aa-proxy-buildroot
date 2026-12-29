@@ -77,8 +77,9 @@ arm_64bit=0
 [pi02]
 arm_64bit=1
 
-# HDMI output (off by default): enable "hdmi_output_enabled" in aa-proxy (web
-# interface or companion app) and reboot, aa-proxy adds the lines it needs below.
+# HDMI/DSI output (off by default): add a physical output on the Display Injection
+# page of the aa-proxy web interface and reboot, aa-proxy adds the lines it needs
+# below.
 # To enable it by hand instead, uncomment:
 #[all]
 #dtoverlay=vc4-kms-v3d
