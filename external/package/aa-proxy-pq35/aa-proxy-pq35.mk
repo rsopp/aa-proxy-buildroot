@@ -26,6 +26,8 @@ define AA_PROXY_PQ35_LINUX_CONFIG_FIXUPS
 	$(call KCONFIG_SET_OPT,CONFIG_CAN_MCP251X,y)
 	$(call KCONFIG_SET_OPT,CONFIG_SPI,y)
 	$(call KCONFIG_SET_OPT,CONFIG_SPI_BCM2835,y)
+	$(call KCONFIG_SET_OPT,CONFIG_SERIAL_8250,y)
+	$(call KCONFIG_SET_OPT,CONFIG_SERIAL_8250_BCM2835AUX,y)
 endef
 
 ifeq ($(BR2_PACKAGE_RPI_FIRMWARE),y)
@@ -37,10 +39,20 @@ define AA_PROXY_PQ35_RPI_CAN_CONFIG
 		if grep -q "^[[:space:]]*dtoverlay=mcp2515-can0" $(BINARIES_DIR)/rpi-firmware/config.txt; then \
 			$(SED) 's/^[[:space:]]*dtoverlay=mcp2515-can0.*/dtoverlay=mcp2515-can0,oscillator=16000000,interrupt=23/' $(BINARIES_DIR)/rpi-firmware/config.txt; \
 			if ! grep -q "^[[:space:]]*dtparam=spi=on" $(BINARIES_DIR)/rpi-firmware/config.txt; then \
-				printf 'dtparam=spi=on\n' >> $(BINARIES_DIR)/rpi-firmware/config.txt; \
+				printf '\n[all]\ndtparam=spi=on\n' >> $(BINARIES_DIR)/rpi-firmware/config.txt; \
+			fi; \
+			if grep -q "^[[:space:]]*enable_uart=" $(BINARIES_DIR)/rpi-firmware/config.txt; then \
+				$(SED) 's/^[[:space:]]*enable_uart=.*/enable_uart=1/' $(BINARIES_DIR)/rpi-firmware/config.txt; \
+			else \
+				printf '\n[all]\nenable_uart=1\n' >> $(BINARIES_DIR)/rpi-firmware/config.txt; \
 			fi; \
 		else \
 			printf '\n[all]\n# Waveshare 2-CH CAN HAT (Channel 0: MCP2515, 16MHz, INT GPIO23)\ndtparam=spi=on\ndtoverlay=mcp2515-can0,oscillator=16000000,interrupt=23\n' >> $(BINARIES_DIR)/rpi-firmware/config.txt; \
+			if grep -q "^[[:space:]]*enable_uart=" $(BINARIES_DIR)/rpi-firmware/config.txt; then \
+				$(SED) 's/^[[:space:]]*enable_uart=.*/enable_uart=1/' $(BINARIES_DIR)/rpi-firmware/config.txt; \
+			else \
+				printf 'enable_uart=1\n' >> $(BINARIES_DIR)/rpi-firmware/config.txt; \
+			fi; \
 		fi; \
 	fi
 endef
